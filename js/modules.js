@@ -7,6 +7,7 @@ const MCV_MODULES = [
   // core + data (no game state)
   'core/util.js',
   'core/display.js',
+  'core/debug_switch.js', // hidden DEBUG button switch (/debug, /nodebug); 404.html loads it too
   // text: language module, then one table per language (en = master). Data files below use tl().
   'i18n/i18n.js',
   'i18n/en.js',

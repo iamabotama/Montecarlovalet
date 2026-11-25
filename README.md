@@ -7,13 +7,19 @@ Open `index.html` (double-click works offline) or play the GitHub Pages build.
 The code is split into small modules by responsibility (`js/core`, `data`, `art`, `audio`, `world`, `career`, `sim`, `tutorial`, `render`, `ui`, `screens`, `app`). Load order lives in `js/modules.js`. **See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** for the layer rules and a "where does a new thing go" table. All tuning is in `js/data/config.js`; each hotel is one file in `js/data/hotels/`.
 
 ## Debug
-Add `?debug=1` to the URL (or set `CONFIG.debug = true`), then press backtick. Time scale, heat, spawns, jump to the event wave, fill lot, grant power-ups, hit boxes, patience %. Job planned vs actual times log to the console; `MCV.JOBLOG` holds them.
+The DEBUG button is hidden from players. Visit **montecarlovalet.com/debug** (or add `?debug=1`) to show it on that device; it stays on there until you visit **/nodebug** (or `?nodebug=1`). It is a hidden switch, not a lock (`js/core/debug_switch.js`; GitHub Pages routes the two paths through `404.html`). `CONFIG.debugMenu = true` shows it for everyone.
+
+The in-shift overlay: add `?debug=1` to the URL (or set `CONFIG.debug = true`), then press backtick. Time scale, heat, spawns, jump to the event wave, fill lot, grant power-ups, hit boxes, patience %. Job planned vs actual times log to the console; `MCV.JOBLOG` holds them.
 
 ## Deploy
 Push to `main` here. `.github/workflows/deploy.yml` syntax-checks every module and the module list, then copies `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` + `js/` (plus `CNAME` = `www.montecarlovalet.com`) into **iamabotama/Montecarlovalet.com**, which serves GitHub Pages. Needs the `DEPLOY_TOKEN` repo secret (a token with push access to that repo). Never edit the `.com` repo by hand; it is overwritten on every deploy.
 
 ## Status
-Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.20 (boss waves). Next: cloud save + real payments (Stage 3).
+Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.20.1 (debug hidden). Next: cloud save + real payments (Stage 3).
+
+## v2.20.1: debug hidden
+- The title screen's DEBUG button no longer shows to normal players (`CONFIG.debugMenu` off). `/debug` or `?debug=1` turns it on for that device (remembered in localStorage), `/nodebug` or `?nodebug=1` turns it off. `404.html` handles the paths on GitHub Pages and sends any other unknown path back to the game. Test: `tests/debug_switch_test.py`.
+- Version label corrected (was still 2.19.0).
 
 ## v1.1 changes
 - **Tutorial** (`js/tutorial.js`): 19 scripted steps - hotel drops in, the valet appears, first guest, parking choices, limo greet, ticket pickup via the board, digging out a blocked car, then score / heat / power-ups. Plays automatically on a first START; replay any time from the title (TUTORIAL). Edit `TUT_STEPS` to change the script.

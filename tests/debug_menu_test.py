@@ -18,7 +18,8 @@ PRESS = '''label => { const b = SCREENS[UI.screen].buttons().find(b => String(b.
 
 async def main():
     async with Game() as g:
-        await g.js("() => { SAVE.tutorialSeen = true; goScreen('title'); }")
+        # the button is hidden from normal players; this device turns it on (core/debug_switch.js, tests/debug_switch_test.py)
+        await g.js("() => { setDebugSwitch('on'); SAVE.tutorialSeen = true; goScreen('title'); }")
         check(await g.js(PRESS, 'DEBUG'), 'title has a DEBUG button')
         check(await g.js('() => UI.screen') == 'debugMenu', 'it opens the debug menu')
         await g.shot('debug_menu')

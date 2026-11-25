@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Monte Carlo Valet</title>
+    <meta name="robots" content="noindex" />
+    <!-- GitHub Pages serves this for any unknown path. /debug and /nodebug flip the hidden debug switch
+         (js/core/debug_switch.js, remembered on this device); every path then goes back to the game. -->
+    <script src="/js/core/debug_switch.js"></script>
+    <script>
+      if (typeof debugSwitchFromPath === 'function') setDebugSwitch(debugSwitchFromPath(location.pathname));
+      location.replace('/');
+    </script>
+  </head>
+  <body style="background: #000"></body>
+</html>

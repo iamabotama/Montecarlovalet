@@ -25,9 +25,9 @@ const breakPhase = (sec, patienceMult, maxPickups, stayRate, banner) => ({
   banner,
 });
 const CONFIG = {
-  debugMenu: true, // DEBUG button on the title screen (screens/debug_menu.js); switch off before release
+  debugMenu: false, // true = DEBUG button for everyone. Off: hidden unless this device visited /debug (core/debug_switch.js)
   debug: false, // ?debug=1 in the URL also enables it. Backtick toggles overlay.
-  version: '2.19.0',
+  version: '2.20.1',
   // Lot defaults; each hotel overrides lanes/stallsPerLane/openSides/tempSlots (data/hotels/*).
   lot: {
     orientation: 'horizontal',

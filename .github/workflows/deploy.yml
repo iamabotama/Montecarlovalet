@@ -19,7 +19,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir site
-          cp -r index.html sw.js manifest.webmanifest icons fonts js site/
+          cp -r index.html 404.html sw.js manifest.webmanifest icons fonts js site/
           echo "www.montecarlovalet.com" > site/CNAME
           printf '# montecarlovalet.com\nDeployed automatically from iamabotama/Montecarlovalet. Do not edit here.\n' > site/README.md
       # 3. Push to the Pages repo (plain git: no Docker image to download, so no Docker Hub rate limits)

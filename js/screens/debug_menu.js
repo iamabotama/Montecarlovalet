@@ -1,12 +1,13 @@
 'use strict';
-/* Debug menu (title screen corner button, shown while CONFIG.debugMenu is on). Developer tool, English only.
+/* Debug menu (title screen corner button, shown while CONFIG.debugMenu is on or this device visited /debug). Developer tool, English only.
    Pick a hotel, then a scenario: it starts a shift there (or uses the running one), jumps to a wave where
    pickups happen, opens the debug overlay and fires the scenario. Fun events list themselves here
    automatically from their own `debug` buttons (events/director.js eventDebugButtons). */
 const DBG_MENU = { hotel: null };
-// The title screen's corner button (none when CONFIG.debugMenu is off).
+// The title screen's corner button. Hidden from normal players: see core/debug_switch.js.
+const debugMenuVisible = () => CONFIG.debugMenu || debugSwitchOn();
 const debugTitleButtons = () =>
-  CONFIG.debugMenu ? [button(4, 4, 40, 'DEBUG', () => goScreen('debugMenu'), PAL.lgrey)] : [];
+  debugMenuVisible() ? [button(4, 4, 40, 'DEBUG', () => goScreen('debugMenu'), PAL.lgrey)] : [];
 
 // 'drunkDriver' -> 'Drunk driver'
 const debugEventName = id =>

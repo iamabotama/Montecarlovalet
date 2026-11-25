@@ -8,7 +8,7 @@ Each folder owns one job. Files only *call down* the list (UI calls sim, sim cal
 
 | Folder | Owns | Must not |
 | --- | --- | --- |
-| `core/` | Tiny helpers (random, clamp, lerp), display scale | Know about the game |
+| `core/` | Tiny helpers (random, clamp, lerp), display scale, the hidden debug switch (`debug_switch.js`, also loaded by `404.html`) | Know about the game |
 | `i18n/` | Every player-facing word: `i18n.js` (`t()`, `tl()`, language choice) and one table per language (`en.js` is the master) | Contain logic beyond lookup |
 | `data/` | All tuning and content as plain objects: `config.js`, vehicles, power-ups, goals, cosmetics, products, **`hotels/`** | Contain logic or touch state |
 | `art/`, `audio/` | Palette, pixel fonts (one face per script: Press Start 2P, Fusion Pixel for CJK), procedural car and people sprites, sound | Read game state |
@@ -64,6 +64,7 @@ cd tests
 python3 hotels_test.py     # every hotel plays 10 sim-minutes without errors
 python3 skills_test.py     # skill points, branch order, reset, every perk reaching the shift
 python3 every_car_test.py  # every-car-parked bonus and award
+python3 debug_switch_test.py  # DEBUG button hidden; /debug, /nodebug, ?debug=1 via 404.html
 python3 career_test.py     # v1->v3 save migration, hotel locks, prep, promotion, roster, awards, streak, career wall, persistence
 python3 reserved_test.py   # RESERVED power-up
 python3 crowd_test.py      # standing characters never overlap
