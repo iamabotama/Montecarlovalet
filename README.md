@@ -15,10 +15,11 @@ The in-shift overlay: add `?debug=1` to the URL (or set `CONFIG.debug = true`), 
 Push to `main` here. `.github/workflows/deploy.yml` syntax-checks every module and the module list, then copies `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` + `js/` (plus `CNAME` = `www.montecarlovalet.com`) into **iamabotama/Montecarlovalet.com**, which serves GitHub Pages. Needs the `DEPLOY_TOKEN` repo secret (a token with push access to that repo). Never edit the `.com` repo by hand; it is overwritten on every deploy.
 
 ## Status
-Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.20.1 (debug hidden). Next: cloud save + real payments (Stage 3).
+Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.20.1 (debug hidden, President's twin-rotor). Next: cloud save + real payments (Stage 3).
 
-## v2.20.1: debug hidden
+## v2.20.1: debug hidden, President's twin-rotor
 - The title screen's DEBUG button no longer shows to normal players (`CONFIG.debugMenu` off). `/debug` or `?debug=1` turns it on for that device (remembered in localStorage), `/nodebug` or `?nodebug=1` turns it off. `404.html` handles the paths on GitHub Pages and sends any other unknown path back to the game. Test: `tests/debug_switch_test.py`.
+- The President's helicopter is now a twin-rotor in Air Force One colours (white top, light blue belly, navy cheatline, gold pinstripe). Other VIPs keep the regular helicopter. Special airframes: `VIP_HELIS` in `events/vip_heli.js`, drawn by `drawTwinHeliBody` in `render/helicopter.js`. Test: `tests/vip_test.py`.
 - Version label corrected (was still 2.19.0).
 
 ## v1.1 changes

@@ -37,6 +37,7 @@ async def main():
         # royalty: $2000, motorcade on the road, right side blocked, then everything reopens
         m0 = await g.js('() => MCV.S.money')
         sp, ok = await land_and_meet(g, 'royal')
+        check(not await g.js('() => MCV.S.heli.special.heli'), 'other VIPs keep the regular helicopter')
         m1 = await g.js('() => MCV.S.money')
         check(sp and sp['kind'] == 'royal' and ok, 'royal VIP lands and is met', sp)
         check(m1 - m0 >= 2000, 'royal tip $2000', m1 - m0)
@@ -63,6 +64,8 @@ async def main():
         await g.run(1500)
         sp, ok = await land_and_meet(g, 'potus')
         check(sp and sp['kind'] == 'potus' and ok, 'POTUS met', sp)
+        check(await g.js("() => { const h = MCV.S.heli.special.heli; return !!(h && h.twin && h.body && h.belly && h.stripe); }"),
+              'POTUS flies the twin-rotor in Air Force One colours')
         t0 = await g.js('() => MCV.S.t')
         await g.run(1200)
         await g.shot('vip_potus_walk')

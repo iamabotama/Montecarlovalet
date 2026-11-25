@@ -37,7 +37,10 @@ function drawHeli() {
   ctx.globalAlpha = 0.25 + 0.35 * (1 - a);
   ell(x + a * 10, y + 2, 16 * (1 - a * 0.4), 7 * (1 - a * 0.4), PAL.ink);
   ctx.globalAlpha = 1;
-  drawHeliBody(x + a * 40, y - a * 110, 1 + a * 0.5, UI.t * (H.phase === 'landed' ? (H.t < 1.5 ? 18 : 4) : 30));
+  const spin = UI.t * (H.phase === 'landed' ? (H.t < 1.5 ? 18 : 4) : 30),
+    livery = H.special && H.special.heli; // a special VIP can bring its own airframe (events/vip_heli.js)
+  if (livery && livery.twin) drawTwinHeliBody(x + a * 40, y - a * 110, 1 + a * 0.5, spin, livery);
+  else drawHeliBody(x + a * 40, y - a * 110, 1 + a * 0.5, spin);
   // countdown ring once landed
   if (H.phase === 'landed' && !H.greeting) {
     const f = 1 - H.t / CONFIG.helo.meetSec;
@@ -88,6 +91,45 @@ function drawHeliBody(hx, hy, s, ang) {
   ctx.moveTo(24 + Math.cos(tr) * 3, Math.sin(tr) * 3);
   ctx.lineTo(24 - Math.cos(tr) * 3, -Math.sin(tr) * 3);
   ctx.stroke();
+  ctx.restore();
+}
+// Tandem twin-rotor airframe (two big rotors, no tail rotor), painted in a special VIP's livery
+// { body, belly, stripe, trim }. Centred at (hx, hy), scaled by s; the rotors turn opposite ways.
+function drawTwinHeliBody(hx, hy, s, ang, L) {
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.scale(s, s);
+  R(-12, 5, 24, 1, PAL.lgrey);
+  R(-12, -6, 24, 1, PAL.lgrey);
+  R(-8, -6, 1, 11, PAL.lgrey);
+  R(8, -6, 1, 11, PAL.lgrey); // skids
+  ell(0, 0, 17, 6, PAL.ink); // outline
+  ell(0, 0.6, 16, 5, L.belly); // lower half shows below the cheatline
+  ell(0, -0.8, 15, 3.6, L.body); // white top
+  R(-14, 0, 28, 1, L.stripe); // cheatline
+  R(-12, 1, 24, 1, L.trim); // gold pinstripe
+  R(9, -5, 6, 3, L.body);
+  RB(9, -5, 6, 3, PAL.ink); // rear rotor pylon
+  ell(-12, -0.5, 3.6, 3, '#7fd4ff');
+  ell(-13, -1.4, 1.5, 1, PAL.white); // cockpit glass + glint
+  for (let i = 0; i < 3; i++) R(-6 + i * 5, -2, 2, 1, PAL.navy); // cabin windows
+  const rotor = (cx, cy, a) => {
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const t = a + (k * Math.PI * 2) / 3;
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(t) * 14, cy + Math.sin(t) * 14);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 0.16;
+    ell(cx, cy, 14, 14, PAL.white);
+    ctx.globalAlpha = 1;
+    ell(cx, cy, 1.5, 1.5, L.trim);
+  };
+  ctx.strokeStyle = 'rgba(220,220,235,0.85)';
+  ctx.lineWidth = 1.1;
+  rotor(-9, -1, ang);
+  rotor(12, -4, -ang); // counter-rotating, on the raised rear pylon
   ctx.restore();
 }
 // The VIP's walk from the pad to the hotel door: sprite top-left, or null when not walking.

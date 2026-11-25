@@ -19,6 +19,10 @@ const VIP_LOOKS = {
   celeb: { h: PAL.ink, s: PAL.peach, c: PAL.white, p: PAL.white, k: PAL.ink, x: PAL.ink },
   potus: { h: PAL.yellow, s: PAL.orange, c: PAL.royal, p: PAL.royal, k: PAL.ink, x: PAL.yellow },
 };
+// Special airframes: POTUS flies in a twin-rotor in Air Force One colours (render/helicopter.js drawTwinHeliBody).
+const VIP_HELIS = {
+  potus: { twin: true, body: '#f4f4f8', belly: '#6fa8dc', stripe: PAL.navy, trim: PAL.yellow },
+};
 const TRUMP_THEME = {
   facade: PAL.yellow,
   trim: PAL.orange,
@@ -53,6 +57,7 @@ defineEvent('vipHeli', {
         look: VIP_LOOKS[kind],
         wide: kind === 'potus',
         tie: kind === 'potus' ? PAL.red : null,
+        heli: VIP_HELIS[kind] || null,
         walkSec: VIP()[kind].walkSec,
       };
       startEvent('vipHeli', { kind, stage: 'inbound' });
