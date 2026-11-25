@@ -4,12 +4,13 @@
 /* ---- input: tap-target then tap-destination, nearest hitbox wins ---- */
 function hitTargets() {
   const T = [];
+  // Small things get a 16x16 finger box; `real` keeps the drawn rect so a tap ON a sprite beats a padded neighbour.
   const add = (x, y, w, h, pri, fn) => {
     const cx = x + w / 2,
       cy = y + h / 2;
     const W = Math.max(16, w),
       H = Math.max(16, h);
-    T.push({ x: cx - W / 2, y: cy - H / 2, w: W, h: H, cx, cy, pri, fn });
+    T.push({ x: cx - W / 2, y: cy - H / 2, w: W, h: H, cx, cy, pri, fn, real: { x, y, w, h } });
   };
   if (DEBUG.on) debugButtons().forEach(b => add(b.x, b.y, b.w, 8, 9, b.fn));
   if (S.phase !== 'play') {
@@ -30,7 +31,9 @@ function hitTargets() {
   if (heliVisible() && S.heli.phase !== 'leaving') add(PAD.x - 18, PAD.y - 18, 36, 36, 5, tapHeli);
   if (S.helpers.length)
     for (const w of workers())
-      if (!w.inCar && !w.leaving) add(w.x + (w.off || 0) - 4, w.y - 10, 8, 12, 6, () => selectWorker(w));
+      if (!w.inCar && !w.leaving && !w.away)
+        // where he is DRAWN: includes the crowd's step-aside offset, like render/game.js
+        add(w.x + (w.off || 0) + crowdOff(w) - 3, w.y - 9, 7, 12, 6, () => selectWorker(w));
   for (const { g, y } of boardRows().rows) add(222, y, 96, 9, 5, () => tapGuest(g));
   for (let i = 0; i < slotsAllowed(); i++) if (S.cards[i]) add(178 + i * 12, 1, 9, 8, 5, () => armCard(i));
   for (const q of queueItems()) {
@@ -80,9 +83,14 @@ function pointerAt(e) {
   const r = cv.getBoundingClientRect();
   return [((e.clientX - r.left) / r.width) * 320, ((e.clientY - r.top) / r.height) * 180];
 }
+const inRect = (r, x, y) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+// Which target a tap means: one whose drawn rect was actually touched beats one only reached through
+// its padding (the full-screen pri-0 catch-alls never count as "touched"); then priority, then nearest.
 function dispatch(T, x, y) {
-  const hits = T.filter(t => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h);
+  let hits = T.filter(t => inRect(t, x, y));
   if (!hits.length) return;
+  const direct = hits.filter(t => t.pri > 0 && t.real && inRect(t.real, x, y));
+  if (direct.length) hits = direct;
   const top = Math.max(...hits.map(h => h.pri));
   const c = hits
     .filter(h => h.pri === top)

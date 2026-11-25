@@ -20,6 +20,7 @@ Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - s
 ## v2.20.1: debug hidden, President's twin-rotor
 - The title screen's DEBUG button no longer shows to normal players (`CONFIG.debugMenu` off). `/debug` or `?debug=1` turns it on for that device (remembered in localStorage), `/nodebug` or `?nodebug=1` turns it off. `404.html` handles the paths on GitHub Pages and sends any other unknown path back to the game. Test: `tests/debug_switch_test.py`.
 - The President's helicopter is now a twin-rotor in Air Force One colours (white top, light blue belly, navy cheatline, gold pinstripe). Other VIPs keep the regular helicopter. Special airframes: `VIP_HELIS` in `events/vip_heli.js`, drawn by `drawTwinHeliBody` in `render/helicopter.js`. Test: `tests/vip_test.py`.
+- **Fair taps on a crowded sidewalk:** a valet's tap box now follows where he is drawn (the crowd layout's step-aside offset was missing, so his box sat on the guest beside him), and a tap that lands on a sprite now beats a neighbour reached only through its 16x16 padding (`ui/input.js` `dispatch`). Test: `tests/tap_test.py` (fails on the old code).
 - Version label corrected (was still 2.19.0).
 
 ## v1.1 changes

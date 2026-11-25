@@ -68,6 +68,7 @@ python3 debug_switch_test.py  # DEBUG button hidden; /debug, /nodebug, ?debug=1 
 python3 career_test.py     # v1->v3 save migration, hotel locks, prep, promotion, roster, awards, streak, career wall, persistence
 python3 reserved_test.py   # RESERVED power-up
 python3 crowd_test.py      # standing characters never overlap
+python3 tap_test.py        # taps on a crowded sidewalk reach the person drawn there
 python3 waves_test.py      # a full night: waves, breaks, last call, shift complete
 python3 tutorial_test.py   # full scripted tutorial
 python3 gameplay_test.py; python3 crew_test.py; python3 heli_test.py
