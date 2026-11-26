@@ -11,7 +11,8 @@ function hourNow() {
 function newRun(opts = {}) {
   S = {
     t: 0,
-    money: 0,
+    money: opts.brought || 0, // cash on hand: bring-money (career/bank.js) plus tonight's takings
+    brought: opts.brought || 0, // never counts as earnings: the score is money - brought (shiftScore)
     heat: 0,
     stars: 0,
     cards: [],

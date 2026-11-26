@@ -13,7 +13,9 @@ function loadHotel(id) {
 // opts: { loadout, goals, rematch } from the shift-prep screen; goals are drawn here when not supplied.
 function startGame(hotelId, opts = {}) {
   const h = loadHotel(hotelId || (HOTEL && HOTEL.id) || HOTEL_ORDER[0]);
+  const brought = opts.bring ? takeIntoShift(opts.bring) : 0; // bring-money leaves the bank now (career/bank.js)
   newRun({
+    brought,
     loadout: opts.loadout || activeChar().loadout,
     goals: opts.goals || drawGoals(h),
     perks: skillPerks(),

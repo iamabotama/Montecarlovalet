@@ -7,7 +7,7 @@ defineScreen('prep', {
     const keep = activeChar()
       .loadout.filter(p => owned.includes(p))
       .slice(0, loadoutPicks());
-    UI.prep = { hotel: h, goals: drawGoals(h), loadout: keep };
+    UI.prep = { hotel: h, goals: drawGoals(h), loadout: keep, bring: 0 };
   },
   buttons() {
     const P = UI.prep;
@@ -48,14 +48,30 @@ defineScreen('prep', {
               160,
               126,
               t('prep.rematch'),
-              () => startGame(P.hotel.id, { loadout: P.loadout, goals: P.goals, rematch: true }),
+              () => startGame(P.hotel.id, { loadout: P.loadout, goals: P.goals, rematch: true, bring: P.bring }),
               PAL.pink,
+            ),
+          ]
+        : [];
+    const opts = bringOptions();
+    if (!opts.includes(P.bring)) P.bring = 0;
+    const bring =
+      opts.length > 1
+        ? [
+            button(
+              176,
+              119,
+              136,
+              P.bring ? t('prep.bring', { money: fmtMoney(P.bring) }) : t('prep.bringNone'),
+              () => cycleBring(opts),
+              P.bring ? PAL.lime : PAL.dgrey,
             ),
           ]
         : [];
     return [
       ...tiles,
       ...cos,
+      ...bring,
       ...rematch,
       button(6, 160, 70, t('btn.back'), () => goScreen('hotels'), PAL.lgrey),
       button(
@@ -63,7 +79,7 @@ defineScreen('prep', {
         160,
         100,
         t('prep.start'),
-        () => startGame(P.hotel.id, { loadout: P.loadout, goals: P.goals }),
+        () => startGame(P.hotel.id, { loadout: P.loadout, goals: P.goals, bring: P.bring }),
         PAL.lime,
       ),
     ];
@@ -87,6 +103,12 @@ defineScreen('prep', {
     drawButtons(this.buttons());
   },
 });
+// Bring-money: each tap steps up ($0, $100 ... $500, capped by the bank), then wraps to $0.
+function cycleBring(opts) {
+  const P = UI.prep;
+  P.bring = opts[(opts.indexOf(P.bring) + 1) % opts.length];
+  Sound.sfx('click');
+}
 function toggleLoadout(p) {
   const L = UI.prep.loadout;
   if (L.includes(p)) L.splice(L.indexOf(p), 1);

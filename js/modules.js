@@ -64,6 +64,7 @@ const MCV_MODULES = [
   'career/awards.js',
   'career/skills.js',
   'career/progression.js',
+  'career/bank.js', // the bank (ongoing score) and bring-money
   'career/roster.js',
   // simulation rules (one shift)
   'sim/state.js',

@@ -27,7 +27,7 @@ const breakPhase = (sec, patienceMult, maxPickups, stayRate, banner) => ({
 const CONFIG = {
   debugMenu: false, // true = DEBUG button for everyone. Off: hidden unless this device visited /debug (core/debug_switch.js)
   debug: false, // ?debug=1 in the URL also enables it. Backtick toggles overlay.
-  version: '2.21.0',
+  version: '2.22.0',
   // Lot defaults; each hotel overrides lanes/stallsPerLane/openSides/tempSlots (data/hotels/*).
   lot: {
     orientation: 'horizontal',
@@ -159,6 +159,7 @@ const CONFIG = {
       { name: tl('rank.legend'), xp: 30000, unlock: ['coffee', 'nametag:gold'] },
     ],
     loadoutCap: 3,
+    bring: { max: 500, step: 100 }, // bring-money: cash taken from the bank into a shift (career/bank.js); unspent is lost
     defaultLoadout: ['pawnOff', 'bags'],
     goalsPerNight: 3,
     saveKey: 'mcvalet.save',

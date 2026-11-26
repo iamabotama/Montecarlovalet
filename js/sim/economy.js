@@ -9,6 +9,8 @@ function jackpot(g, tip) {
   S.shake = 0.2;
   return J.amount;
 }
+// Tonight's result: cash on hand minus what was brought from the bank (high score, stars, money goals).
+const shiftScore = () => S.money - (S.brought || 0);
 function earn(amt, kind, g) {
   S.money += amt;
   S.stats[kind === 'tip' ? 'tips' : 'pay'] += amt;

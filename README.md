@@ -15,7 +15,13 @@ The in-shift overlay: add `?debug=1` to the URL (or set `CONFIG.debug = true`), 
 Push to `main` here. `.github/workflows/deploy.yml` syntax-checks every module and the module list, then copies `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` + `js/` (plus `CNAME` = `www.montecarlovalet.com`) into **iamabotama/Montecarlovalet.com**, which serves GitHub Pages. Needs the `DEPLOY_TOKEN` repo secret (a token with push access to that repo). Never edit the `.com` repo by hand; it is overwritten on every deploy.
 
 ## Status
-Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.21.0 (beater sweep). Next: cloud save + real payments (Stage 3).
+Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.22.0 (bring-money). Next: cloud save + real payments (Stage 3).
+
+## v2.22.0: bring-money
+- **Shift prep** has a **Bring cash** button: take $0-$500 of your bank (career XP) into the shift in $100 steps (`CONFIG.career.bring`), capped by what the bank holds. The button only shows when the bank has at least $100.
+- The cash leaves the bank (and the save) the moment the shift starts, so closing the tab can't keep it. Spend it on helpers, comps and the like from minute one. **None of it comes back**: what isn't spent is lost at shift end.
+- Brought cash never counts as earnings: high score, stars and the $1,000 goal use `shiftScore()` (cash on hand minus brought). The summary shows "Cash brought (gone)".
+- New module `js/career/bank.js` (the bank; next it becomes the score that rank follows). Test: `tests/bring_money_test.py`.
 
 ## v2.21.0: beater sweep
 - Replaces the flat $500 every-car bonus. Finish the night with **every beater that arrived parked** and the casino adds **30% of everything you earned that night** (pay + tips; `CONFIG.shift.beaterSweep.pct`). Tips themselves are unchanged. Needs at least one beater to have arrived. Boss rematches don't count.

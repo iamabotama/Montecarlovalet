@@ -116,6 +116,9 @@ defineLanguage('en', 'English', {
   'prep.powerups': 'Power-ups in hand  {n}/{max}',
   'prep.moreUnlock': 'More unlock as you rank up',
   'prep.look': 'Look',
+  'prep.bring': 'Bring {money} cash',
+  'prep.bringNone': 'Bring cash: none',
+  'summary.brought': 'Cash brought (gone)',
 
   // ---------- promotion ----------
   'promo.title': 'Promoted!',

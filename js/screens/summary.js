@@ -35,6 +35,7 @@ function renderShiftColumn(r, x, y) {
     [t('summary.totalEarned'), fmtMoney(r.money)],
     [t('summary.tipsPay'), fmtMoney(s.tips) + ' / ' + fmtMoney(s.pay)],
     ...(s.wages ? [[t('summary.wages'), '-' + fmtMoney(s.wages)]] : []),
+    ...(r.brought ? [[t('summary.brought'), fmtMoney(r.brought)]] : []),
     ...(s.heliMet + s.heliMissed
       ? [[t('summary.helis'), t('summary.helisValue', { met: s.heliMet, missed: s.heliMissed })]]
       : []),

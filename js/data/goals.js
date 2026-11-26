@@ -12,7 +12,7 @@ const GOALS = [
   { id: 'tips300', xp: 300, target: 300, value: S => S.stats.tips },
   { id: 'limos2', xp: 200, target: 2, value: S => S.stats.limos },
   { id: 'bigtip', xp: 300, target: 100, value: S => S.stats.biggestTip },
-  { id: 'money1k', xp: 500, target: 1000, value: S => S.money },
+  { id: 'money1k', xp: 500, target: 1000, value: S => S.money - (S.brought || 0) },
   { id: 'heli', xp: 400, target: 1, value: S => S.stats.heliMet, when: h => !!h.helo },
   { id: 'event', xp: 400, target: 1, value: S => S.stats.eventsSurvived },
   {
