@@ -36,6 +36,12 @@ function checkAwards(r) {
   c.awardsUnseen += fresh.length;
   return fresh;
 }
+// Display name and description; counter badges carry their count, descriptions get the tuning they quote.
+function awardName(a, c = activeChar()) {
+  const n = a.count ? a.count(c.life) : 0;
+  return n > 1 ? t('award.' + a.id + '.n', { n }) : t('award.' + a.id);
+}
+const awardDesc = a => t('award.' + a.id + '.desc', { pct: Math.round(CONFIG.shift.beaterSweep.pct * 100) });
 const awardXP = list => list.reduce((n, a) => n + AWARD_XP[a.tier], 0);
 const awardsEarned = (c = activeChar()) => AWARDS.filter(a => c.awards[a.id]).length;
 function markAwardsSeen() {

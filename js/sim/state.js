@@ -95,7 +95,10 @@ function newRun(opts = {}) {
       earlyCalls: 0, // breaks cut short with NEXT WAVE (sim/waves.js)
       earlySec: 0, // break seconds skipped that way
       unparked: 0, // arriving cars that left without being parked (waved, sent away, stolen, gave up)
-      everyCar: 0, // 1 when the night was completed with unparked === 0
+      beatersIn: 0, // beaters that arrived (sim/arrivals.js spawnArrival)
+      beatersParked: 0, // of those, parked at least once (world/planner.js)
+      beaterSweep: 0, // 1 when a completed night parked every beater that arrived (lifetime sum = the badge count)
+      beaterBonus: 0, // $ the casino paid for it
       marks: {}, // event tallies for awards: every event start under its id, plus eventMark(key)
     },
   };

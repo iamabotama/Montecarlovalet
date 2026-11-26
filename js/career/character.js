@@ -28,6 +28,13 @@ function fillCharacter(c, i) {
   for (const k in d)
     if (c[k] === undefined) c[k] = d[k];
     else if (d[k] && typeof d[k] === 'object' && !Array.isArray(d[k])) c[k] = { ...d[k], ...c[k] };
+  // v2.21: the Every Last Car award became the Beater Sweep counter badge. An every-car night parked every
+  // beater too, so it counts as a sweep (life.everyCar is the number of such nights).
+  if (c.awards.everyCar) {
+    c.awards.beaterSweep = c.awards.beaterSweep || c.awards.everyCar;
+    c.life.beaterSweep = Math.max(c.life.beaterSweep || 0, c.life.everyCar || 1);
+    delete c.awards.everyCar;
+  }
   return c;
 }
 const activeChar = () => SAVE.chars[SAVE.activeChar] || SAVE.chars[0];

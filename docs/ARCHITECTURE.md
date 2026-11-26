@@ -63,7 +63,7 @@ Browser tests use Playwright plus system Chromium. `tests/harness.py` drives the
 cd tests
 python3 hotels_test.py     # every hotel plays 10 sim-minutes without errors
 python3 skills_test.py     # skill points, branch order, reset, every perk reaching the shift
-python3 every_car_test.py  # every-car-parked bonus and award
+python3 beater_sweep_test.py  # beater sweep: +30% of the night, Beater Sweep xN badge, old-save carry-over
 python3 debug_switch_test.py  # DEBUG button hidden; /debug, /nodebug, ?debug=1 via 404.html
 python3 career_test.py     # v1->v3 save migration, hotel locks, prep, promotion, roster, awards, streak, career wall, persistence
 python3 reserved_test.py   # RESERVED power-up

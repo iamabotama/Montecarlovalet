@@ -57,7 +57,7 @@ defineScreen('career', {
 function renderAwardDetail(a, me, x, y) {
   const day = me.awards[a.id];
   const hidden = a.secret && !day;
-  drawText(ctx, hidden ? t('career.secret') : t('award.' + a.id), x, y, day ? PAL.yellow : PAL.white, { maxW: 136 });
+  drawText(ctx, hidden ? t('career.secret') : awardName(a, me), x, y, day ? PAL.yellow : PAL.white, { maxW: 136 });
   drawText(
     ctx,
     t('career.tier' + a.tier) + ' - ' + t('career.reward', { xp: AWARD_XP[a.tier] }),
@@ -65,7 +65,7 @@ function renderAwardDetail(a, me, x, y) {
     y + 9,
     MEDAL_TIER[a.tier],
   );
-  wrapText(hidden ? t('career.secretHint') : t('award.' + a.id + '.desc'), 136)
+  wrapText(hidden ? t('career.secretHint') : awardDesc(a), 136)
     .slice(0, 3)
     .forEach((l, i) => drawText(ctx, l, x, y + 19 + i * 8, PAL.lgrey));
   drawText(ctx, day ? t('career.earned', { day }) : t('career.locked'), x, y + 46, day ? PAL.lime : PAL.dgrey);

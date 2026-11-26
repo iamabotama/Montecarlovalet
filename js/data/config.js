@@ -27,7 +27,7 @@ const breakPhase = (sec, patienceMult, maxPickups, stayRate, banner) => ({
 const CONFIG = {
   debugMenu: false, // true = DEBUG button for everyone. Off: hidden unless this device visited /debug (core/debug_switch.js)
   debug: false, // ?debug=1 in the URL also enables it. Backtick toggles overlay.
-  version: '2.20.1',
+  version: '2.21.0',
   // Lot defaults; each hotel overrides lanes/stallsPerLane/openSides/tempSlots (data/hotels/*).
   lot: {
     orientation: 'horizontal',
@@ -179,7 +179,9 @@ const CONFIG = {
   //   callOutSec (last call): everyone still inside comes out within this many seconds.
   shift: {
     completeBonus: 150, // $ for surviving the whole night
-    everyCarBonus: 500, // extra $ when the whole night is done and no arriving car went unparked (beaters too)
+    // Beater sweep (sim/waves.js completeShift): a completed night where every beater that arrived got parked.
+    // The casino adds pct of everything earned that night (pay + tips). Tips themselves do not change.
+    beaterSweep: { pct: 0.3 },
     clockOutFromWave: 2, // clocking out early is allowed during breaks once this many waves are done
     // NEXT WAVE: a break with nothing left outside can be cut short for $perSec per second skipped
     // (offered while more than minSec of the break remains). See sim/waves.js callNextWave.

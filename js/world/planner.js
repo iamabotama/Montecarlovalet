@@ -60,6 +60,8 @@ function plan(j, from, dry, w) {
       () => {
         putCarAt(car, e.dest);
         S.stats.carsParked++;
+        if (car.tier === 'beater' && !car.parkedOnce) S.stats.beatersParked++;
+        car.parkedOnce = true;
       },
     );
     walk({ t: 'stand' }, null, j.side);

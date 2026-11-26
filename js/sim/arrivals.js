@@ -63,6 +63,7 @@ function spawnArrival(forceTier) {
   const mix = arrivalMix().map((w, i) => w * HOTEL.arrivals.mixMult[i]); // hotel crowd bias
   const tier = forceTier || eventHook('arrivalTier') || TIERS[weightedIndex(mix)];
   const g = makeGuest(tier, pick(guestModels(tier)));
+  if (tier === 'beater') S.stats.beatersIn++; // for the beater sweep (sim/waves.js)
   S.streetQueue.push(g.carId);
   return g;
 }

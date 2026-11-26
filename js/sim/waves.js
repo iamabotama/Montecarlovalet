@@ -161,9 +161,15 @@ function completeShift() {
   S.stats.wavesCleared = waveCount();
   S.shiftComplete = true;
   earn(CONFIG.shift.completeBonus, 'pay');
-  if (!S.stats.unparked && S.stats.carsParked > 0) {
-    S.stats.everyCar = 1;
-    earn(CONFIG.shift.everyCarBonus, 'pay');
-  }
+  beaterSweep();
   clockOut();
+}
+// Every beater that arrived tonight got parked: the casino adds a share of the whole night's earnings.
+const sweptBeaters = () => S.stats.beatersIn > 0 && S.stats.beatersParked >= S.stats.beatersIn;
+function beaterSweep() {
+  if (!sweptBeaters()) return;
+  const bonus = Math.round((S.stats.pay + S.stats.tips) * CONFIG.shift.beaterSweep.pct);
+  S.stats.beaterSweep = 1;
+  S.stats.beaterBonus = bonus;
+  earn(bonus, 'pay');
 }

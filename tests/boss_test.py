@@ -44,9 +44,9 @@ async def main():
         ok &= check('win counted', await g.js('() => MCV.S.stats.bossWon === 1 && MCV.S.stats.bossTries === 1'))
         await g.js('() => { completeShift(); }')  # a rematch reaching 2 AM is practice, not a full night
         await g.run(4500)
-        practice = await g.js('() => RESULT && { complete: RESULT.complete, everyCar: RESULT.st.everyCar, awards: RESULT.awards }')
+        practice = await g.js('() => RESULT && { complete: RESULT.complete, beaterSweep: RESULT.st.beaterSweep, awards: RESULT.awards }')
         ok &= check('rematch: no full-shift bonus, every-car bonus or full-night awards',
-                    practice and not practice['complete'] and not practice['everyCar'] and 'fullNight' not in practice['awards'] and 'everyCar' not in practice['awards'], practice)
+                    practice and not practice['complete'] and not practice['beaterSweep'] and 'fullNight' not in practice['awards'] and 'beaterSweep' not in practice['awards'], practice)
         r = await g.js('() => RESULT && { bossNew: RESULT.bossNew, stars: RESULT.stars, isHigh: RESULT.isHigh, rec: activeChar().hotels.monte_carlo }')
         ok &= check('career: boss beaten recorded, rematch is practice (no stars, no high score)',
                     r and r['bossNew'] and r['rec']['bossBeaten'] and r['rec']['bossTries'] == 1 and r['stars'] == 0 and not r['isHigh'] and r['rec']['highScore'] == 0, r)

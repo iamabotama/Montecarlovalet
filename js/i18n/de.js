@@ -555,10 +555,6 @@ defineLanguage('de', 'Deutsch', {
   'award.ejector.desc': 'Sieh zu, wie der Handlanger den Schleudersitz nimmt.',
   'award.potus': 'Turm der Macht',
   'award.potus.desc': 'Ein sehr wichtiger Gast hat das Hotel verändert.',
-  'award.everyCar': 'Kein Wagen übrig',
-  'award.everyCar.desc':
-    'Beende eine Nacht, ohne ein einziges ankommendes Auto stehenzulassen - auch die Schrottkarren.',
-  'summary.everyCar': 'Alle Autos geparkt! Bonus {money}',
   'title.careerPoints': 'Karriere (+{n} Skill)',
   'career.skills': 'Skills',
   'career.skillsN': 'Skills (+{n})',

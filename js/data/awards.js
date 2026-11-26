@@ -4,6 +4,7 @@
      tier    1 bronze / 2 silver / 3 gold - sets the medal colour and the XP it pays (AWARD_XP)
      icon    an ICONS name (art/sprites.js) drawn on the medal
      secret  true = shown as "?" until earned (easter eggs)
+     count(L)  optional: a counter badge, named with its count ('Beater Sweep x7'; i18n award.<id>.n)
      check(L, r, c)  L = lifetime sums (character.life), r = the shift just played
                      ({ complete, stars, money, st }), c = the character
    Display text: i18n keys award.<id> (name) and award.<id>.desc (how to earn it).
@@ -15,7 +16,8 @@ const AWARDS = [
   { id: 'fullNight', tier: 1, icon: 'moon', check: (L, r) => r.complete },
   { id: 'threeStars', tier: 2, icon: 'star', check: (L, r) => r.stars >= 3 },
   { id: 'calmNight', tier: 3, icon: 'thumb', check: (L, r) => r.complete && !r.st.angry },
-  { id: 'everyCar', tier: 3, icon: 'key', check: (L, r) => r.st.everyCar },
+  // counter badge: earned on the first sweep, then shown as 'Beater Sweep xN' (count = lifetime sweeps)
+  { id: 'beaterSweep', tier: 2, icon: 'key', count: L => L.beaterSweep || 0, check: (L, r) => r.st.beaterSweep },
   { id: 'parked100', tier: 1, icon: 'car', check: L => L.carsParked >= 100 },
   { id: 'parked1000', tier: 3, icon: 'car', check: L => L.carsParked >= 1000 },
   { id: 'whales25', tier: 2, icon: 'whale', check: L => L.whalesServed >= 25 },

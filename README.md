@@ -15,7 +15,13 @@ The in-shift overlay: add `?debug=1` to the URL (or set `CONFIG.debug = true`), 
 Push to `main` here. `.github/workflows/deploy.yml` syntax-checks every module and the module list, then copies `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` + `js/` (plus `CNAME` = `www.montecarlovalet.com`) into **iamabotama/Montecarlovalet.com**, which serves GitHub Pages. Needs the `DEPLOY_TOKEN` repo secret (a token with push access to that repo). Never edit the `.com` repo by hand; it is overwritten on every deploy.
 
 ## Status
-Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.20.1 (debug hidden, President's twin-rotor). Next: cloud save + real payments (Stage 3).
+Stage 1 (playable core) done. Stage 2 (career, hotels, offline) done in v2.0 - see below. Latest: v2.21.0 (beater sweep). Next: cloud save + real payments (Stage 3).
+
+## v2.21.0: beater sweep
+- Replaces the flat $500 every-car bonus. Finish the night with **every beater that arrived parked** and the casino adds **30% of everything you earned that night** (pay + tips; `CONFIG.shift.beaterSweep.pct`). Tips themselves are unchanged. Needs at least one beater to have arrived. Boss rematches don't count.
+- **Beater Sweep** counter badge (silver): earned on the first sweep, then shown as "Beater Sweep xN" on the Career wall and the summary. The count is the lifetime sum of `S.stats.beaterSweep`. Awards can now declare `count(L)` (`data/awards.js`); names and descriptions go through `awardName` / `awardDesc` (`career/awards.js`).
+- Old saves: the Every Last Car award carries over as sweeps (one per every-car night, `fillCharacter`).
+- New English text only; the other languages show English for these lines until the final language pass. Test: `tests/beater_sweep_test.py` (replaces `every_car_test.py`).
 
 ## v2.20.1: debug hidden, President's twin-rotor
 - The title screen's DEBUG button no longer shows to normal players (`CONFIG.debugMenu` off). `/debug` or `?debug=1` turns it on for that device (remembered in localStorage), `/nodebug` or `?nodebug=1` turns it off. `404.html` handles the paths on GitHub Pages and sends any other unknown path back to the game. Test: `tests/debug_switch_test.py`.
